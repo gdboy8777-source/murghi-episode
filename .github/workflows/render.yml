@@ -1,0 +1,51 @@
+name: Render Episode MP4
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to attach the MP4 to a GitHub Release
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render Episode (1080p H.264 with audio)
+        run: npx remotion render src/remotion/index.ts Episode out/episode.mp4 --codec=h264 --concurrency=4
+
+      - name: Show output file info
+        run: ls -lh out/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-mp4
+          path: out/episode.mp4
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Attach MP4 to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "episode-r${{ github.run_number }}" \
+            out/episode.mp4 \
+            --repo "${{ github.repository }}" \
+            --title "Episode render (run ${{ github.run_number }})" \
+            --notes "1080p H.264 MP4 with audio, rendered by GitHub Actions (run ${{ github.run_number }})."

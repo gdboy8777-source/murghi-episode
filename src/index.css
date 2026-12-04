@@ -1,0 +1,19 @@
+@import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --color-ink: #2b1d33;
+  --color-paper: #fbf3e4;
+  --color-cream: #fffaf0;
+  --color-mustard: #e3a83b;
+  --color-teal: #2f7f7a;
+  --color-rose: #d9503f;
+  --color-plum: #a14f63;
+}
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-mustard); color: var(--color-ink); }
+.card { background: var(--color-cream); border: 3px solid var(--color-ink); border-radius: 22px; box-shadow: 6px 7px 0 rgba(43, 29, 51, 0.9); }
+.pill { border: 3px solid var(--color-ink); border-radius: 999px; padding: 0.1rem 0.8rem; font-weight: 600; }
+.scroll-x::-webkit-scrollbar { height: 8px; }
+.scroll-x::-webkit-scrollbar-thumb { background: #2b1d33; border-radius: 99px; }
